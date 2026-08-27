@@ -9,5 +9,6 @@ python-multipart
 kaggle
 pytest
 pytest-asyncio
+pytest-cov
 httpx
 prometheus-fastapi-instrumentator

@@ -9,3 +9,9 @@ ignore = [
     "ASYNC221", # Kaggle CLI calls via subprocess.run are synchronous by design;
                 # rewriting as async subprocess is a larger change, not a style fix.
 ]
+
+[tool.coverage.run]
+omit = [
+    "tests/*",
+    "docs/*",  # stale unused copy of etl_pipeline.py, not imported anywhere
+]
