@@ -1,0 +1,11 @@
+[tool.ruff.lint]
+ignore = [
+    "B008",     # FastAPI idiom: Depends()/File() as argument defaults is required.
+    "BLE001",   # Intentional broad `except Exception` around per-file/per-table ETL
+    "S110",     # steps, so one bad dataset doesn't abort the whole batch run.
+    "DTZ001",   # Project uses naive local datetimes throughout (DB columns are
+    "DTZ005",   # naive too, matching the rest of the codebase).
+    "DTZ006",
+    "ASYNC221", # Kaggle CLI calls via subprocess.run are synchronous by design;
+                # rewriting as async subprocess is a larger change, not a style fix.
+]

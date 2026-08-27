@@ -18,11 +18,11 @@
 
 from __future__ import annotations
 
-import os
-import sys
-import logging
 import hashlib
 import json
+import logging
+import os
+import sys
 import uuid
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -978,7 +978,7 @@ def etl_fichiers_additionnels(engine) -> dict:
                                             "note": "Import utilisateurs nécessite mapping manuel"})
 
         except Exception as e:
-            logger.error(f"[auto-detect] Erreur sur {filepath.name} : {e}", exc_info=True)
+            logger.exception(f"[auto-detect] Erreur sur {filepath.name}")
             rapport["fichiers"].append({"fichier": filepath.name, "erreur": str(e)})
 
     rapport["statut"] = "succès"
@@ -1025,7 +1025,7 @@ def run_pipeline(declencheur: str = "manuel") -> dict:
             rapport["statut"] = rapport.get("statut", "succès")
             rapports.append(rapport)
         except Exception as e:
-            logger.error(f"ERREUR dans {nom} : {e}", exc_info=True)
+            logger.exception(f"ERREUR dans {nom}")
             rapports.append({"dataset": nom, "statut": "erreur", "message": str(e)})
 
     duree = (datetime.now() - start).total_seconds()

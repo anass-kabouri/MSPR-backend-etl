@@ -3,15 +3,16 @@ Tests for the ETL service API routes.
 Pipeline execution and DB calls are mocked to keep tests fast and isolated.
 """
 import sys
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import MagicMock, patch
-from datetime import datetime
 
 from fastapi.testclient import TestClient
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import os
+
 os.environ.setdefault("DB_HOST", "localhost")
 os.environ.setdefault("DB_USER", "postgres")
 os.environ.setdefault("DB_PASSWORD", "postgres")

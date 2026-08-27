@@ -16,11 +16,11 @@
 =============================================================
 """
 
-import os
-import sys
-import logging
 import hashlib
 import json
+import logging
+import os
+import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -670,7 +670,7 @@ def run_pipeline():
             rapport["statut"] = "succès"
             rapports.append(rapport)
         except Exception as e:
-            logger.error(f"ERREUR dans {nom} : {e}", exc_info=True)
+            logger.exception(f"ERREUR dans {nom}")
             rapports.append({"dataset": nom, "statut": "erreur", "message": str(e)})
 
     # -- Rapport final --

@@ -1,17 +1,25 @@
 import csv
 import io
-import os
 import json
+import os
 import subprocess
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, BackgroundTasks, File, Form, HTTPException, Request, UploadFile
+from fastapi import (
+    APIRouter,
+    BackgroundTasks,
+    File,
+    Form,
+    HTTPException,
+    Request,
+    UploadFile,
+)
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
 
-from etl_pipeline import run_pipeline, get_run_en_cours
+from etl_pipeline import get_run_en_cours, run_pipeline
 
 DATA_DIR = Path(os.getenv("DATA_DIR", "/app/data"))
 ALLOWED_EXTENSIONS = {".csv", ".json", ".xlsx"}
@@ -281,6 +289,7 @@ async def kaggle_search(request: Request, q: str = "", page: int = 1):
             ["kaggle", "datasets", "list", "--search", q or "health",
              "--page", str(page), "--csv", "--max-size", "500"],
             capture_output=True, text=True, env=_kaggle_env(), timeout=30,
+            check=False,
         )
     except FileNotFoundError:
         raise HTTPException(503, "CLI kaggle introuvable — vérifier l'installation")
@@ -320,6 +329,7 @@ async def kaggle_download(
             ["kaggle", "datasets", "download", dataset,
              "--unzip", "--path", str(DATA_DIR)],
             capture_output=True, text=True, env=_kaggle_env(), timeout=120,
+            check=False,
         )
     except subprocess.TimeoutExpired:
         raise HTTPException(504, "Timeout téléchargement Kaggle (>120s)")
